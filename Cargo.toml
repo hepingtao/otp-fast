@@ -1,0 +1,47 @@
+[package]
+name = "otp-fast"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# CLI argument parsing
+clap = { version = "4", features = ["derive"] }
+
+# TOTP generation
+totp-lite = "2"
+
+# Base32 encoding/decoding
+base32 = "0.5"
+
+# JSON serialization
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# Encryption (AES-GCM as Fernet alternative)
+aes-gcm = "0.10"
+
+# AES-CBC + SHA-2 for Fernet decryption (migration from Python)
+aes = "0.8"
+cbc = "0.1"
+sha2 = "0.10"
+
+# Random number generation
+rand = "0.8"
+
+# Base64 encoding
+base64 = "0.22"
+
+# Home directory
+dirs = "5"
+
+# SHA for HMAC
+sha1 = "0.10"
+hmac = "0.12"
+
+# Windows-specific dependencies (DPAPI)
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_Security_Cryptography",
+    "Win32_System_Memory",
+] }
